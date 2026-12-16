@@ -1,0 +1,40 @@
+:root {
+  font-family: "Zen Maru Gothic", sans-serif;
+  color: #283c34;
+  background: #fffdf6;
+}
+
+body {
+  margin: 0;
+}
+
+.site-header,
+main {
+  max-width: 70rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+.site-header,
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.site-header {
+  justify-content: space-between;
+}
+
+h1 {
+  font-family: "Shippori Mincho B1", serif;
+}
+
+a {
+  color: inherit;
+}
+
+a[aria-current="page"] {
+  font-weight: 700;
+}
