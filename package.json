@@ -6,9 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build --assetsInlineLimit 0",
+    "build:pages": "npm run build -- --base=/ghibli-explorer-web/ && node scripts/pages.mjs",
     "preview": "vite preview",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "check:routes": "node scripts/check-routes.mjs"
   },
   "dependencies": {
     "@fontsource/shippori-mincho-b1": "^5.3.1",
