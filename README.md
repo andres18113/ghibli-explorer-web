@@ -1,42 +1,55 @@
 # Ghibli Explorer
 
-Ghibli Explorer is a React app for browsing Studio Ghibli films and visualizing sorting and searching.
+Browse Studio Ghibli films and explore how sorting and search algorithms work in interactive labs. [Open the live site on AWS Amplify](https://main.d5fihcmszwx1s.amplifyapp.com/).
 
-## Getting started
+## Build and verify
 
-Use Node 24. The repository includes an `.nvmrc` file.
+Use Node.js 24. Run these commands from the repository root to produce the static build and test its routes.
 
 ```sh
 npm ci
-npm run dev
-```
-
-The explorer is at `/`, film details use `/films/:filmId`, and the labs use `/sorting-lab` and `/sorting-lab/search`.
-
-## Architecture
-
-- `src/domain/` holds pure film, dataset and algorithm logic.
-- `src/data/` connects the catalog API, validation, cache and bundled snapshot.
-- `src/lab/player/` defines headless playback.
-- `src/lab/`, `src/routes/` and `src/ui/` present the explorer and labs.
-
-Keep dependencies pointed toward the lower layers. The domain stays independent of React and network access. Use the project’s sorting algorithms in domain and data code.
-
-The team uses [the published Ghibli Explorer revision](https://github.com/andres18113/ghibli-web/tree/ece335464062259905109dcb6192d3440d2c1e44) as the feature reference. Start from a fork and use a branch for each issue. Open a pull request against `main` with `Closes #<issue-number>`, the checks you ran, and any differences from the reference.
-
-## Verification
-
-```sh
 npm run typecheck
 npm test
-npm run build
+npm run build -- --sourcemap false
 npm run check:routes
 ```
 
-CI runs these checks on pushes to `main` and on pull requests. For a GitHub Pages build, run `npm run build:pages`. The output uses the `/ghibli-explorer-web/` base and includes HTML entry points for direct links to bundled films and the labs.
+The production build is in `dist/` and uses the root path `/`.
 
-## Amplify Hosting
+## Deploy to AWS Amplify Hosting
 
-For a Git-connected app, select the repository root and use `amplify.yml` to build on Node 24, run the tests, and publish `dist/`. Configure a SPA rewrite to `/index.html` for page routes so direct links to film details and labs work. Keep missing static assets as HTTP 404s.
+The live site uses a manual deployment on the `main` branch of the `ghibli-explorer` app in `us-east-2`. After the checks pass, package the build with [customHttp.yml](customHttp.yml).
 
-For a manual deployment, run `npm run build -- --sourcemap false`. Add `customHttp.yml` beside `index.html` in `dist/` and zip the contents of `dist/` for upload. The app serves the public site at the domain root.
+```sh
+cp customHttp.yml dist/
+release_dir="$(mktemp -d)"
+(cd dist && zip -qr "$release_dir/ghibli-explorer.zip" .)
+printf '%s\n' "$release_dir/ghibli-explorer.zip"
+```
+
+Upload the ZIP to the existing branch in the Amplify console. The archive must have `index.html` and `customHttp.yml` at its root. The headers file configures the content security policy and caching for the entry document and versioned assets.
+
+For a new Git-connected Amplify app, select the repository root. [amplify.yml](amplify.yml) selects Node 24, runs the tests, checks the built routes, and publishes `dist/`.
+
+### SPA rewrite
+
+The existing Amplify app already has this rule. For a new app, add it under **Hosting → Rewrites and redirects** so direct links load the React app and missing assets still return HTTP 404.
+
+```json
+[
+  {
+    "source": "</^[^.]+$|\\\\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp|webmanifest)$)([^.]+$)/>",
+    "target": "/index.html",
+    "status": "200",
+    "condition": null
+  }
+]
+```
+
+### Verify a release
+
+- Open and refresh the [film explorer](https://main.d5fihcmszwx1s.amplifyapp.com/), a [film detail page](https://main.d5fihcmszwx1s.amplifyapp.com/films/2baf70d1-42bb-4437-b551-e5fed5a87abe), the [sorting lab](https://main.d5fihcmszwx1s.amplifyapp.com/sorting-lab), and the [search lab](https://main.d5fihcmszwx1s.amplifyapp.com/sorting-lab/search).
+- Step through a sort, then search for a film and open its result.
+- Check that `/assets/missing.js` returns HTTP 404 and that `/index.html` sends the configured security and cache headers.
+
+Feature reference [Ghibli Explorer](https://github.com/andres18113/ghibli-web/tree/ece335464062259905109dcb6192d3440d2c1e44).
