@@ -1,3 +1,4 @@
+import "../../lab/lab.css";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
 import { ArrowUpDown, Search } from "lucide-react";
@@ -31,7 +32,7 @@ export function LabLayout() {
 
   return (
     <div className="lab">
-      <div className="page search-nav">{tasks}</div>
+      {inSearch && <div className="page search-nav">{tasks}</div>}
       <Outlet context={searchParams} />
     </div>
   );
