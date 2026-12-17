@@ -1,6 +1,6 @@
 # Ghibli Explorer
 
-Ghibli Explorer is a React app for browsing Studio Ghibli films and visualizing sorting and searching. This baseline provides the shared architecture, contracts, fixtures and route entry points for the team.
+Ghibli Explorer is a React app for browsing Studio Ghibli films and visualizing sorting and searching.
 
 ## Getting started
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-The explorer is at `/`, film details use `/films/:filmId`, and the labs use `/sorting-lab` and `/sorting-lab/search`. The baseline routes are placeholders for the feature issues.
+The explorer is at `/`, film details use `/films/:filmId`, and the labs use `/sorting-lab` and `/sorting-lab/search`.
 
 ## Architecture
 
@@ -34,3 +34,9 @@ npm run check:routes
 ```
 
 CI runs these checks on pushes to `main` and on pull requests. For a GitHub Pages build, run `npm run build:pages`. The output uses the `/ghibli-explorer-web/` base and includes HTML entry points for direct links to bundled films and the labs.
+
+## Amplify Hosting
+
+For a Git-connected app, select the repository root and use `amplify.yml` to build on Node 24, run the tests, and publish `dist/`. Configure a SPA rewrite to `/index.html` for page routes so direct links to film details and labs work. Keep missing static assets as HTTP 404s.
+
+For a manual deployment, run `npm run build -- --sourcemap false`. Add `customHttp.yml` beside `index.html` in `dist/` and zip the contents of `dist/` for upload. The app serves the public site at the domain root.
