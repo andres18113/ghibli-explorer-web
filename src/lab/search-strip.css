@@ -1,0 +1,61 @@
+.search-strip {
+  position: relative;
+  --frame-h: clamp(56px, 9dvh, 86px);
+  --arrow-space: 34px;
+  padding-block: var(--arrow-space);
+  margin: 0 12px;
+}
+.search-strip[data-linear=true] { padding-bottom: 10px; }
+.search-strip ol { list-style: none; display: flex; padding: 0; margin: 0; }
+.search-strip li {
+  flex: 1;
+  position: relative;
+  margin-inline: 3px;
+  height: var(--frame-h);
+  border-radius: 9px;
+  min-width: 0;
+  background: var(--mist);
+  transition: opacity .32s, filter .32s, transform .32s, box-shadow .2s;
+}
+.search-strip img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.search-strip [data-state=discarded] { opacity: .21; filter: grayscale(1); transform: scaleY(.84); }
+.search-strip [data-state=leaving] { opacity: .48; filter: grayscale(.7); }
+.search-strip [data-state=current] { box-shadow: 0 0 0 3px var(--accent), 0 5px 12px #17281729; }
+.search-strip [data-state=match] { box-shadow: 0 0 0 3px var(--tide); }
+.search-strip li svg {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  padding: 2px;
+  background: var(--tide);
+  color: white;
+  border-radius: 50%;
+  animation: stamp .34s ease-out;
+}
+@keyframes stamp { from { transform: scale(.4); opacity: .3; } }
+.strip-pointer, .strip-label {
+  position: absolute;
+  white-space: nowrap;
+  color: var(--accent);
+  transform: translateX(-50%);
+  transition: left .4s var(--ease-out);
+  font-size: .79rem;
+  line-height: 1;
+  font-weight: 700;
+}
+.strip-pointer { display: flex; top: 14px; }
+.strip-label { top: 0; }
+.strip-label[data-below=true] { top: auto; bottom: 0; }
+.strip-pointer[data-below=true] { top: auto; bottom: 14px; }
+.search-strip[data-dense=true] li { margin-inline: 2px; border-radius: 5px; }
+@media(max-width: 760px) {
+  .search-strip { margin: 0 10px; --frame-h: clamp(34px, 5.6dvh, 54px); --arrow-space: 30px; }
+  .search-strip li { margin-inline: 2px; border-radius: 5px; }
+  .search-strip[data-linear=true] { padding-bottom: 3px; }
+  .strip-label { font-size: .72rem; }
+  .strip-pointer { top: 11px; }
+  .strip-pointer[data-below=true] { bottom: 11px; }
+  .search-strip[data-dense=true] li { margin-inline: 1px; border-radius: 2px; }
+  .search-strip[data-dense=true] li svg { width: 100%; right: 0; padding: 0; }
+  .search-strip li:is([data-state=current],[data-state=match]) { box-shadow: 0 0 0 2px var(--accent); }
+}
