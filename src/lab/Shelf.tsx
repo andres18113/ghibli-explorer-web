@@ -46,9 +46,10 @@ function useWidth<T extends HTMLElement>() {
   useLayoutEffect(() => {
     const node = ref.current;
     if (!node) return;
+    setWidth(node.getBoundingClientRect().width);
+    if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
     observer.observe(node);
-    setWidth(node.getBoundingClientRect().width);
     return () => observer.disconnect();
   }, []);
   return [ref, width] as const;
