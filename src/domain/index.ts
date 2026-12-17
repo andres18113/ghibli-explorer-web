@@ -1,5 +1,6 @@
 export * from "./types";
 export * from "./trace-types";
+export { ALGORITHMS, SEARCHES } from "./algorithm-info";
 export { compareText, createFilmComparator } from "./compare";
 export { validateAndNormalize } from "./normalize";
 export { makeDataset, parseCustomValues } from "./dataset";
