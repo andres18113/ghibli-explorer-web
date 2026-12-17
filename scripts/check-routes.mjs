@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import { createDistServer } from "./serve-dist.mjs";
 
 const index = await readFile(new URL("../dist/index.html", import.meta.url), "utf8");
+assert.match(index, /<html\b[^>]*\btranslate="no"/i, "The app must opt out of browser DOM translation");
+assert.match(index, /<meta\b[^>]*name="google"[^>]*content="notranslate"/i, "Chrome must receive the translation opt-out");
 const scriptPath = index.match(/<script\b[^>]*\bsrc="(\/assets\/[^"]+\.js)"/)?.[1];
 assert.ok(scriptPath, "Expected a built JavaScript entry in dist/index.html");
 
