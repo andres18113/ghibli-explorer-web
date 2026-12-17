@@ -1,4 +1,14 @@
 :root {
+  --deep: #19493d;
+  --tide: #226649;
+  --foam-deep: #eceee2;
+  --card: #fffefa;
+  --ink: #15392f;
+  --ink-soft: #496153;
+  --mist: #dce2d4;
+  --font-ui: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   font-family: "Zen Maru Gothic", sans-serif;
   color: #283c34;
   background: #fffdf6;
